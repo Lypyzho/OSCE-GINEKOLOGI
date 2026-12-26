@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OSCE Pemeriksaan Ginekologi — Checklist Penilai</title>
+<style>
+
+:root{--bg:#f4f7fb;--card:#fff;--ink:#172033;--muted:#64748b;--line:#dbe3ee;--blue:#2457c5;--blue2:#eaf0ff;--green:#137a4b;--red:#b42318;--amber:#9a6700}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+header{background:linear-gradient(120deg,#142c59,#2864c7);color:white;padding:28px 18px}
+.wrap{max-width:1050px;margin:auto;padding:0 16px}h1{font-size:clamp(24px,4vw,34px);margin:0 0 5px}header p{margin:0;color:#dce8ff}
+main{padding:20px 0 50px}.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin:0 0 16px;box-shadow:0 4px 16px #1b35550a}
+h2{font-size:19px;margin:0 0 12px}h3{font-size:16px;margin:0 0 8px}.muted,.hint{color:var(--muted);font-size:13px}
+label{font-weight:650;display:block;margin-bottom:6px}input[type=text],select,textarea{width:100%;border:1px solid var(--line);border-radius:9px;padding:10px 11px;font:inherit;background:white;color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.scenario-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.scenario{border:1px solid var(--line);border-radius:12px;padding:12px;background:#fbfcff;cursor:pointer}.scenario:has(input:checked){border-color:var(--blue);background:var(--blue2)}.scenario input{margin-right:7px}
+.case-desc{font-size:13px;color:var(--muted);margin:6px 0 0}
+.score-guide{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.guide{background:#f7f9fc;border-radius:10px;padding:9px;font-size:12px}.guide b{display:block;font-size:15px;color:var(--blue)}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 13px;background:#eef3fb;border-radius:10px;margin:18px 0 8px}.section-head strong{font-size:15px}
+.item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 2px;border-bottom:1px solid #edf1f6}.item:last-child{border-bottom:0}.item-title{font-weight:550}.item small{display:block;color:var(--muted);font-size:12px;margin-top:3px}
+.ratings{display:flex;gap:5px;flex-wrap:nowrap}.ratings label{margin:0;cursor:pointer}.ratings input{position:absolute;opacity:0;pointer-events:none}.ratings span{display:inline-flex;align-items:center;justify-content:center;width:37px;height:37px;border:1px solid var(--line);border-radius:9px;background:white;font-weight:700;color:#475569}.ratings input:checked+span{background:var(--blue);border-color:var(--blue);color:white;box-shadow:0 2px 6px #2457c533}
+.toolbar{display:flex;gap:9px;flex-wrap:wrap}.btn{border:0;border-radius:10px;padding:10px 15px;font:inherit;font-weight:700;cursor:pointer}.primary{background:var(--blue);color:white}.secondary{background:#e9eef6;color:#24334b}.danger{background:#fff0ef;color:var(--red)}
+.result{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:center}.scorebox{background:#f5f8ff;border:1px solid #dce6ff;border-radius:14px;padding:16px}.big{font-size:34px;font-weight:800;line-height:1.2}.status{font-weight:800;font-size:18px;margin-top:5px}.pass{color:var(--green)}.fail{color:var(--red)}.progress{height:12px;background:#e6ebf2;border-radius:99px;overflow:hidden;margin-top:12px}.bar{height:100%;width:0;background:var(--blue);transition:width .2s}
+footer{color:var(--muted);font-size:12px;text-align:center;padding:18px}
+@media(max-width:650px){.grid,.result{grid-template-columns:1fr}.item{grid-template-columns:1fr}.ratings{justify-content:flex-start}.score-guide{grid-template-columns:repeat(2,1fr)}}
+@media print{body{background:white}.no-print,header p,.toolbar{display:none!important}.card{box-shadow:none;break-inside:avoid}.ratings span{border:1px solid #999}.wrap{max-width:none;padding:0}}
+
+</style>
+</head>
+<body>
+<header><div class="wrap"><h1>OSCE Pemeriksaan Ginekologi</h1><p>Checklist interaktif untuk latihan dan penilaian penguji</p></div></header>
+<main class="wrap">
+<section class="card">
+<h2>Identitas ujian</h2>
+<div class="grid">
+<div><label for="student">Nama peserta</label><input id="student" type="text" placeholder="Nama mahasiswa"></div>
+<div><label for="examiner">Nama penilai</label><input id="examiner" type="text" placeholder="Nama penguji/observer"></div>
+</div>
+<p class="hint">Modul ini khusus pemeriksaan ginekologi. Checklist disusun berdasarkan Notulensi OSCE Semester 5 halaman 6–8.</p>
+</section>
+<section class="card" id="gynModule">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+  <h2 style="margin:0">MODUL 2 — OSCE PEMERIKSAAN GINEKOLOGI</h2>
+  <span class="muted">Checklist penilaian terpisah dari THT</span>
+</div>
+<p class="hint">Bagian ini ditambahkan berdasarkan Notulensi OSCE Semester 5 halaman 6–8. Setiap item dinilai 0–3 dan memiliki rekap nilai serta KKM tersendiri.</p>
+</section>
+
+<section class="card">
+<h2>Skenario klinis ginekologi</h2>
+<div class="scenario-list" id="gynScenarios">
+<label class="scenario"><input type="radio" name="gynScenario" value="Keputihan"><b>1. Keputihan</b><p class="case-desc">Pasien perempuan dewasa mengeluh keputihan sejak beberapa hari. Pasien datang untuk pemeriksaan genitalia dan evaluasi keluhan.</p></label>
+<label class="scenario"><input type="radio" name="gynScenario" value="Perdarahan pervaginam abnormal"><b>2. Perdarahan pervaginam</b><p class="case-desc">Pasien mengeluh perdarahan dari jalan lahir di luar siklus menstruasi biasanya. Lakukan pemeriksaan sesuai instruksi penguji.</p></label>
+<label class="scenario"><input type="radio" name="gynScenario" value="Nyeri perut bawah"><b>3. Nyeri perut bawah</b><p class="case-desc">Pasien perempuan mengeluh nyeri pada perut bagian bawah. Pasien telah mendapat penjelasan dan diminta menjalani pemeriksaan ginekologi.</p></label>
+<label class="scenario"><input type="radio" name="gynScenario" value="Kontrol keluhan organ reproduksi"><b>4. Kontrol keluhan reproduksi</b><p class="case-desc">Pasien datang untuk evaluasi keluhan organ reproduksi. Lakukan pemeriksaan inspekulo dan bimanual sesuai instruksi.</p></label>
+<label class="scenario"><input type="radio" name="gynScenario" value="Pemeriksaan ginekologi umum"><b>5. Pemeriksaan ginekologi umum</b><p class="case-desc">Pasien datang untuk pemeriksaan ginekologi. Lakukan persiapan, tindakan, interpretasi, dan penutupan pemeriksaan secara sistematis.</p></label>
+</div>
+<div style="margin-top:12px"><label for="gynInstruction">Instruksi khusus penguji (opsional)</label><textarea id="gynInstruction" rows="2" placeholder="Contoh: Lakukan pemeriksaan genitalia eksterna, inspekulo, dan bimanual."></textarea></div>
+</section>
+
+<section class="card">
+<h2>Panduan pemberian nilai ginekologi</h2>
+<div class="score-guide">
+<div class="guide"><b>0 — Tidak dilakukan</b>Tidak melakukan langkah atau langkah salah/tidak aman.</div>
+<div class="guide"><b>1 — Kurang</b>Dilakukan tetapi banyak kekurangan dan/atau perlu arahan.</div>
+<div class="guide"><b>2 — Baik</b>Dilakukan dengan benar, ada kekurangan kecil.</div>
+<div class="guide"><b>3 — Sangat baik</b>Dilakukan lengkap, benar, lancar, dan mandiri.</div>
+</div>
+<p class="hint">Nilai maksimal setiap item adalah 3. Total maksimal modul ginekologi adalah 135 poin.</p>
+</section>
+
+<section class="card">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+<h2 style="margin:0">Checklist pemeriksaan ginekologi</h2><span class="muted" id="gynProgressText">0/45 dinilai</span>
+</div>
+<div id="gynChecklist"></div>
+</section>
+
+<section class="card" id="gynResultCard">
+<h2>Rekapitulasi hasil ginekologi</h2>
+<div class="result">
+<div class="scorebox">
+<div class="muted">Nilai akhir ginekologi</div><div class="big" id="gynFinalScore">0,00</div>
+<div class="muted" id="gynFraction">Total 0 / 135</div>
+<div class="progress"><div class="bar" id="gynBar"></div></div>
+<div class="status" id="gynStatus">BELUM DINILAI</div>
+<p class="hint" id="gynResultMessage">Isi checklist ginekologi untuk melihat hasil akhir.</p>
+</div>
+<div>
+<p><b>Rumus nilai</b></p>
+<p>Nilai akhir = (Total skor yang diperoleh ÷ 135) × 100</p>
+<p><b>KKM: 80</b></p>
+<p><span class="pass"><b>≥ 80: LULUS</b></span><br><span class="fail"><b>&lt; 80: ULANGI</b></span></p>
+<p class="hint">Penilaian ginekologi berdiri sendiri dan tidak digabung dengan nilai THT.</p>
+</div>
+</div>
+</section>
+
+<section class="card no-print">
+<h2>Aksi modul ginekologi</h2>
+<div class="toolbar">
+<button class="btn primary" onclick="window.print()">Cetak / Simpan PDF</button>
+<button class="btn secondary" onclick="resetGynScores()">Reset nilai ginekologi</button>
+</div>
+</section>
+
+
+<footer>Checklist bersumber dari Notulensi OSCE Semester 5, bagian Pemeriksaan Ginekologi halaman 6–8. Skenario merupakan skenario latihan yang disusun untuk simulasi.</footer>
+</main>
+<script>
+
+const gynSections = [
+{title:"A. Sambung rasa, komunikasi, dan persiapan",items:[
+"Sambung rasa dan informed consent",
+"Mengucapkan salam dan membaca Basmallah",
+"Melakukan sambung rasa dan memperkenalkan diri",
+"Menanyakan identitas pasien dan keluhan utama",
+"Menjelaskan prosedur tindakan dan meminta izin pemeriksaan (informed consent)",
+"Melakukan persiapan alat dan pasien",
+"Mempersiapkan dan mengecek peralatan (spekulum, klem Kelly/klem panjang)",
+"Menyalakan lampu pemeriksaan",
+"Mempersilakan pasien berbaring dengan posisi pemeriksaan yang benar, perineum di tepi meja, serta memperlakukan manekin seperti pasien"
+]},
+{title:"B. Pencegahan infeksi dan persiapan tindakan",items:[
+"Melakukan prosedur pencegahan infeksi",
+"Mencuci tangan sesuai prosedur WHO sebelum tindakan",
+"Melepas aksesori tangan dan memakai sarung tangan secara aseptik",
+"Melakukan tindakan aseptik",
+"Melakukan simulasi kateterisasi",
+"Melakukan toilet vulva dan sekitarnya dari arah sentral ke perifer; penyapuan daerah dilakukan paling akhir (simulasi 3 kali)",
+"Memasang duk steril berlubang pada manekin"
+]},
+{title:"C. Inspeksi genitalia eksterna",items:[
+"Melakukan inspeksi genitalia eksterna dan menyebutkan hasil secara lengkap: mons pubis, keadaan kulit vagina/vulva, klitoris, labium mayus dan minus, perineum, serta ada/tidaknya darah atau discharge yang keluar"
+]},
+{title:"D. Pemeriksaan inspekulo",items:[
+"Memulai pemeriksaan inspekulo",
+"Memilih ukuran spekulum yang sesuai dan mengatur sekrupnya",
+"Memasang spekulum dengan tangan kanan",
+"Menampilkan serviks dengan membuka spekulum dan mengunci kedudukan spekulum",
+"Membersihkan rongga vagina dengan disinfektan sesuai instruksi/checklist",
+"Memutar spekulum 90 derajat ke kiri atau kanan untuk mengamati dinding vagina",
+"Mencabut spekulum setelah mengendorkan sekrup pengunci",
+"Meletakkan spekulum pada tempat seharusnya, yaitu baskom/troli bawah (non-steril)",
+"Melaporkan bentuk portio, warna mukosa serviks, OUE, ada/tidaknya darah atau jaringan keluar dari OUE, dan keadaan dinding vagina"
+]},
+{title:"E. Pemeriksaan bimanual vaginal toucher",items:[
+"Melakukan prosedur pemeriksaan bimanual vaginal toucher",
+"Melakukan simulasi mengusap jari telunjuk dan jari tengah tangan kanan dengan pelumas",
+"Berdiri dengan posisi tangan kanan (jari telunjuk dan tengah) di vulva serta telapak tangan kiri di suprapubik",
+"Melakukan penetrasi dengan arah yang sesuai",
+"Tetap menggunakan sarung tangan selama tindakan",
+"Melaporkan hasil pemeriksaan bimanual",
+"Menilai dan melaporkan vagina: dinding, kista, rugae, penonjolan kavum Douglasi, dan temuan lain",
+"Menilai dan melaporkan serviks uteri: permukaan, bentuk, konsistensi, kanalis/OUE, mobilitas, dan slinger pain",
+"Menilai dan melaporkan uterus: bentuk, ukuran, posisi, permukaan, dan mobilitas",
+"Menilai dan melaporkan parametrium/adneksa, ruang parametrium, massa, dan temuan lain",
+"Menyebutkan hasil sarung tangan lendir darah (STLD) positif atau negatif"
+]},
+{title:"F. Penyelesaian dan profesionalisme",items:[
+"Melakukan prosedur penyelesaian tindakan",
+"Melepas sarung tangan secara aseptik",
+"Mencuci tangan sesuai prosedur WHO setelah tindakan",
+"Membaca hamdalah dan mengucapkan salam",
+"Menunjukkan profesionalisme",
+"Bersikap santun terhadap pasien/manekin",
+"Memperhatikan kenyamanan pasien/manekin",
+"Terampil melakukan keterampilan klinis"
+]}
+];
+const gynChecklist=document.getElementById('gynChecklist');
+let gynItemIndex=0;
+gynSections.forEach(section=>{
+ const head=document.createElement('div');head.className='section-head';
+ head.innerHTML=`<strong>${section.title}</strong><span class="muted">${section.items.length} item</span>`;
+ gynChecklist.appendChild(head);
+ section.items.forEach(item=>{
+  const id='gynItem'+gynItemIndex;
+  const row=document.createElement('div');row.className='item';
+  row.innerHTML=`<div><div class="item-title">${gynItemIndex+1}. ${item}</div><small>Pilih skor 0–3</small></div><div class="ratings" role="radiogroup" aria-label="Nilai ${item}">${[0,1,2,3].map(n=>`<label><input type="radio" name="${id}" value="${n}" onchange="updateGynResult()"><span>${n}</span></label>`).join('')}</div>`;
+  gynChecklist.appendChild(row);gynItemIndex++;
+ });
+});
+const gynTotalItems=gynItemIndex, gynMaxScore=gynTotalItems*3;
+function updateGynResult(){
+ let total=0,done=0;
+ for(let i=0;i<gynTotalItems;i++){
+  const selected=document.querySelector(`input[name="gynItem${i}"]:checked`);
+  if(selected){total+=Number(selected.value);done++;}
+ }
+ const pct=total/gynMaxScore*100;
+ document.getElementById('gynProgressText').textContent=`${done}/${gynTotalItems} dinilai`;
+ document.getElementById('gynFinalScore').textContent=pct.toFixed(2).replace('.',',');
+ document.getElementById('gynFraction').textContent=`Total ${total} / ${gynMaxScore}`;
+ document.getElementById('gynBar').style.width=pct+'%';
+ const status=document.getElementById('gynStatus'),msg=document.getElementById('gynResultMessage');
+ if(done<gynTotalItems){status.textContent='BELUM DINILAI';status.className='status';msg.textContent=`Masih ada ${gynTotalItems-done} item yang belum diberi nilai. Item kosong dihitung 0 pada rekap sementara.`;}
+ else if(pct>=80){status.textContent='LULUS';status.className='status pass';msg.textContent='Nilai memenuhi KKM 80. Peserta dinyatakan lulus.';}
+ else{status.textContent='ULANGI';status.className='status fail';msg.textContent='Nilai belum mencapai KKM 80. Peserta perlu mengulangi latihan/pemeriksaan.';}
+}
+function resetGynScores(){
+ document.querySelectorAll('#gynChecklist .ratings input').forEach(x=>x.checked=false);
+ updateGynResult();
+}
+updateGynResult();
+
+</script>
+</body>
+</html>
